@@ -115,7 +115,7 @@
 
     <div class="ui-layer">
         <div id="scene1Controls" class="flex flex-col items-center justify-end w-full max-w-md text-center mt-auto pb-5 sm:pb-8 gap-2.5 transition-all duration-700">
-            <div class="code-badge text-[11px] sm:text-xs text-emerald-300/75 leading-none">🎄 christmas tree</div>
+            <div class="code-badge text-[11px] sm:text-xs text-emerald-300/75 leading-none">🎄 christmas</div>
             <button id="openMessageBtn" class="glow-btn-gold text-white font-semibold text-base sm:text-lg px-9 py-3 rounded-full flex items-center gap-2 cursor-pointer">
                 <span>✨</span><span>Open Message</span>
             </button>
@@ -128,7 +128,7 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                         <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
-                        <span class="code-badge text-[11px] text-gray-400 mr-2">❤️To my heart</span>
+                        <span class="code-badge text-[11px] text-gray-400 mr-2">❤️For you</span>
                     </div>
                     <button id="skipBtn" class="text-xs text-amber-200/85 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-full transition cursor-pointer">show all</button>
                 </div>
@@ -149,10 +149,7 @@
         </div>
 
         <div id="scene3Controls" class="hidden opacity-0 flex-col items-center justify-end w-full max-w-md text-center mt-auto pb-5 sm:pb-8 gap-2.5 transition-all duration-1000">
-            <div class="code-badge text-[11px] sm:text-xs text-rose-400/75 leading-none">
-                ❤️LOVE❤️
-                <div>(دوسي علي الشاشه)</div>
-            </div>
+            <div class="code-badge text-[11px] sm:text-xs text-rose-400/75 leading-none">❤️ Happy New Year & Merry Christmas</div>
             <button id="replayBtn" class="text-xs sm:text-sm text-rose-200/85 hover:text-white bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 px-6 py-2.5 rounded-full transition inline-flex items-center gap-2 cursor-pointer backdrop-blur-md">
                 <span>عايزه اشوف تاني</span><span>↺</span>
             </button>
@@ -183,17 +180,10 @@
         ];
 
         const LOVE_WORDS = [
-            "أحبك", "I love you", "Je t'aime", "Te amo", "Ich liebe dich",
-            "Ti amo", "Kocham cię", "Eu te amo", "Я тебя люблю", "사랑해",
-            "愛してる", "我爱你", "Σ' αγαπώ", "Seni seviyorum", "Ik hou van jou",
-            "Jag älskar dig", "Minä rakastan sinua", "Volim te", "Ljubim te",
-            "Szeretlek", "Miluji tě", "Te iubesc", "Mahal kita", "Anh yêu em",
-            "ฉันรักคุณ", "मैं तुमसे प्यार करता हूँ", "Nakupenda", "Ngiyakuthanda",
-            "Tá grá agam duit", "Ek is lief vir jou", "Quiero te", "T'estimo",
-            "Aš tave myliu", "Es tevi mīlu", "Ma armastan sind", "Eg elska dig",
-            "Jeg elsker deg", "我愛你", "Ami tomake bhalobashi", "Main tumse pyar karta hoon",
-            "بحبكك", "أحبك", "I love you", "Je t'aime", "Te amo", "Ich liebe dich", "Love you"
+            "♥", "✦", "❖", "♡", "✧", "❀", "✿", "✵", "⋆", "❤", "✨", "❄", "★"
         ];
+  
+
 
         let width = window.innerWidth, height = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         let currentScene = 1, scene1StartTime = 0, heartWords = [], heartStartTime = 0;
@@ -621,7 +611,7 @@
             const numRows = Math.floor((heartRadius * 2.18) / rowHeight);
 
             const placed = [];
-            const shortPool = ["أحبك", "بحبكك", "사랑해", "我爱你", "我愛你", "Te amo", "Ti amo", "Love you"];
+            const shortPool = ["♥", "♡", "❀", "✿", "❤", "✨", "❄", " ★"];
 
             for (let r = 0; r < numRows; r++) {
                 const ny = -1.14 + (r / (numRows - 1)) * 2.14;
@@ -733,7 +723,7 @@
                 burstHearts.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.1, size: Math.random() * 13 + 8, alpha: 1, decay: Math.random() * 0.018 + 0.013, rotation: (Math.random() - 0.5) * 0.8, vRot: (Math.random() - 0.5) * 0.08, color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)] });
             }
             if (currentScene === 3) {
-                burstTexts.push({ x: x + (Math.random() - 0.5) * 24, y: y - 8, vy: -1.15 - Math.random() * 0.5, vx: (Math.random() - 0.5) * 0.5, text: "بحبك", size: width < 640 ? 18 : 22, alpha: 1, scale: 0.75, decay: 0.014, color: HEART_COLORS[Math.floor(Math.random() * 3)] });
+                burstTexts.push({ x: x + (Math.random() - 0.5) * 24, y: y - 8, vy: -1.15 - Math.random() * 0.5, vx: (Math.random() - 0.5) * 0.5, text: "Happy New Year", size: width < 640 ? 18 : 22, alpha: 1, scale: 0.75, decay: 0.014, color: HEART_COLORS[Math.floor(Math.random() * 3)] });
             }
         }
 
